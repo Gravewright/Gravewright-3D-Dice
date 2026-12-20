@@ -1,3 +1,35 @@
+# Display limit validation — 0.1.3
+
+Validated locally on Linux/Chromium with a disposable Gravewright host:
+
+- `node --test tests/display-limit.test.mjs`: 8 tests passed. Covers 99 dice,
+  mixed pools, repeated results, actual explosions, rerolls, percentile pairs,
+  immutable complete results and finite physics transforms for 10/15 dice.
+- `GRAVEWRIGHT_ROOT=/path/to/host python tests/display_limit_browser.py --output <fresh-output>`:
+  5 acceptance cases passed using real server rolls, the module worker and WebGL
+  in separate GM/player sessions. A 99d6 roll made one simulation of 10 dice;
+  99d6!o>=1 made one simulation of 15 with all 198 facts in chat; 11 repetitions
+  of 9d6 made one simulation of 10 with all 99 facts in chat. All chat totals
+  matched the full facts. Waiting beyond the former batch transition produced
+  no additional simulations. Private rolls and non-replayed history passed.
+- The browser run used reduced motion to inspect authoritative landing values.
+  No page or console errors occurred. Fixture servers were stopped after testing.
+- The final archive's runtime files were compared with the browser-tested build.
+  Tests, source, build files, dependency lockfile and licenses accompany the ZIP.
+
+The signed package is distributed through the Gravewright Marketplace.
+
+## Validação em português
+
+Passaram 8 testes de módulo e 5 cenários de navegador com mestre e jogador.
+Uma rolagem de 99 dados produziu apenas uma simulação com 10 dados; com explosões,
+foram no máximo 15. O chat preservou todos os resultados e totais. Repetições,
+privacidade e histórico também foram verificados. A execução visual usou movimento
+reduzido, com física real e WebGL. O pacote assinado é distribuído pelo Marketplace
+do Gravewright.
+
+---
+
 # Validation
 
 ## 0.1.2 translation and modal validation

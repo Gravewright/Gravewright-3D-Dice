@@ -47,15 +47,13 @@ class Module {
     const {message,dice}=this.queue.shift();this.layer.hidden=false;
     this.view??=new DiceRenderer(this.stage);this.view.size();
     this.caption.textContent=[message.from?.name,message.roll.label||message.roll.expression].filter(Boolean).join(' · ');
-    for(let i=0;i<dice.length&&!this.disposed;i+=24){
-     const batch=dice.slice(i,i+24),result=await this.simulate(batch,this.view.width*.88,this.view.height*.82);
-     if(this.disposed)break;
-     this.view.set(batch,result.landing,this.prefs);this.layer.dataset.state='rolling';
-     await this.replay(this.view,result);
-     if(this.disposed)break;
-     this.layer.dataset.state='settled';this.layer.dataset.values=JSON.stringify(batch.map(d=>d.value));
-     await this.pause(1800);
-    }
+    const result=await this.simulate(dice,this.view.width*.88,this.view.height*.82);
+    if(this.disposed)break;
+    this.view.set(dice,result.landing,this.prefs);this.layer.dataset.state='rolling';
+    await this.replay(this.view,result);
+    if(this.disposed)break;
+    this.layer.dataset.state='settled';this.layer.dataset.values=JSON.stringify(dice.map(d=>d.value));
+    await this.pause(1800);
    }
   }catch(error){if(!this.disposed)console.error('Gravewright 3D Dice:',error);}
   finally{this.running=false;if(this.layer){this.layer.hidden=true;this.layer.dataset.state='idle';}this.view?.clear();}

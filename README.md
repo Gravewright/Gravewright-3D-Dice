@@ -11,7 +11,10 @@ live chat messages animate; history and reconnect do not replay old rolls.
 - Fate dice; generated reroll/explosion facts and discarded results; repeated rolls.
 - Private rolls inherit the server's audience. Each viewer's appearance is personal.
 - Reduced-motion preference skips movement. Unsupported die shapes keep native chat results.
-- Twenty-four physical dice per animation batch; larger rolls continue in subsequent batches.
+- At most 10 physical dice per chat roll, or up to 15 with actual explosions.
+  One animation only: omitted dice never continue in subsequent batches.
+  Every result and the full total remain in the native chat card. Percentile
+  dice count as two physical d10s and their pairs are kept together.
 - Procedural impact sound unlocks after a user gesture; no external audio assets.
 
 ## Instalar e personalizar
@@ -23,8 +26,9 @@ abre a prévia e permite alterar somente **cor do dado**, **cor do texto** e
 podem personalizar sua aparência; a ativação da mesa continua sendo controlada
 pelo GM. Desativar remove a camada 3D e mantém as rolagens nativas.
 
-A versão 0.1.2 reúne traduções e personalização em uma modal nativa. Os pacotes
-assinados são distribuídos pelas [Releases do Marketplace](https://github.com/Gravewright/marketplace/releases/tag/gravewright-3d-dice-v0.1.2).
+A versão 0.1.3 limita a animação a 10 dados por rolagem e mantém traduções e
+personalização em uma modal nativa. Os pacotes
+assinados são distribuídos pelas [Releases do Marketplace](https://github.com/Gravewright/marketplace/releases/tag/gravewright-3d-dice-v0.1.3).
 Use **Atualizar** na lista de módulos para instalar as melhorias preservando
 a ativação das mesas e as preferências pessoais.
 **Remover** desinstala o módulo de todas as mesas afetadas após a confirmação;
@@ -95,7 +99,7 @@ Translator ZIP and a Chromium executable, run the isolated browser checks:
 ```sh
 /path/to/gravewright/.venv/bin/python tests/localization.py \
   --host-root /path/to/gravewright \
-  --package dist/gravewright-3d-dice-0.1.2.zip \
+  --package dist/gravewright-3d-dice-0.1.3.zip \
   --translator /path/to/translator.zip \
   --output /path/to/gravewright/data/runner/dice-localization-review \
   --browser-executable /path/to/chromium
@@ -115,3 +119,14 @@ This is an independent Gravewright adaptation, not an official Dice So Nice or
 Foundry product. Upstream themes, branded/custom model sets, textures and
 customization UI are excluded. The retained mechanics are adapted to Gravewright's
 lifecycle and server-owned results; Foundry-specific APIs and integrations do not run.
+
+## Visual limit — 0.1.3 / Limite visual
+
+A roll of 99 dice animates only 10 dice once. Pools and repeated results in one
+chat message share this limit. Actual explosion facts can fill the remaining
+slots up to 15 physical dice total; rerolls do not increase the limit.
+
+Uma rolagem de 99 dados anima apenas 10 dados uma única vez. Grupos e repetições
+na mesma mensagem compartilham esse limite. Resultados gerados por explosões
+podem preencher as vagas restantes até o total de 15 dados físicos; rerrolagens
+não aumentam o limite. O chat mantém todos os resultados e o total completo.

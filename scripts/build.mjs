@@ -6,7 +6,7 @@ const root=path.resolve(import.meta.dirname,'..');process.chdir(root);
 await rm('dist/package',{recursive:true,force:true});await mkdir('dist/package',{recursive:true});
 await build({entryPoints:['src/main.js'],outfile:'dist/package/main.js',bundle:true,format:'esm',target:'es2022',legalComments:'inline'});
 await build({entryPoints:['src/worker.js'],outfile:'dist/package/physics-worker.js',bundle:true,format:'iife',target:'es2022',legalComments:'inline'});
-for(const file of ['manifest.json','styles.css','assets','LICENSE.md','LICENSES','THIRD_PARTY_NOTICES.md','VALIDATION.md','README.md','src','scripts','package.json','package-lock.json']) await cp(file,'dist/package/'+file,{recursive:true});
+for(const file of ['manifest.json','styles.css','assets','LICENSE.md','LICENSES','THIRD_PARTY_NOTICES.md','VALIDATION.md','CHANGELOG.md','README.md','src','package.json','package-lock.json']) await cp(file,'dist/package/'+file,{recursive:true});
 for(const lib of ['three','cannon-es'])await cp('node_modules/'+lib+'/LICENSE','dist/package/LICENSES/'+lib+'.txt');
 const version=JSON.parse(await readFile('manifest.json')).version;
 const py=spawnSync(process.env.PYTHON || (process.platform==='win32'?'python':'python3'),['-c',`
