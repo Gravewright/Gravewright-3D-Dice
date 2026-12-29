@@ -1,3 +1,21 @@
+# Ability scores validation — 0.1.4
+
+Validated on Linux/Chromium with a disposable Gravewright VTT 0.5.0 and DnD 5e SRD 0.3.1:
+
+- `node --test tests/*.test.mjs`: 14 tests passed.
+- One click on the ability roll of the character builder made one request and one
+  chat message with the six results, and no 3D animation, on the GM's and the
+  player's screens, in the 2014 and 2024 rules. The builder accepted the scores.
+- A `1d20+5` and a `2d6` repeated three times afterwards animated on both screens.
+
+## Validação em português
+
+Um clique na rolagem de atributos fez um pedido e uma mensagem com os seis
+resultados, sem animação 3D nas telas do mestre e do jogador, nas regras 2014 e
+2024. Um ataque e uma rolagem repetida depois dela continuaram animando.
+
+---
+
 # Display limit validation — 0.1.3
 
 Validated locally on Linux/Chromium with a disposable Gravewright host:

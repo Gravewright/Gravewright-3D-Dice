@@ -1,5 +1,15 @@
 # Changes
 
+## 0.1.4
+
+- Rolling the six ability scores of a new character (`4d6kh3` repeated six
+  times) no longer starts the 3D dice. The results stay in the chat.
+
+## 0.1.4 — Português
+
+- Rolar os seis atributos de um personagem novo (`4d6kh3` repetido seis vezes)
+  não ativa mais os dados 3D. Os resultados continuam no chat.
+
 ## 0.1.3
 
 - Limit one chat roll to 10 physical dice in a single animation, including mixed

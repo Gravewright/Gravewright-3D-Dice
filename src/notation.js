@@ -2,8 +2,11 @@
 import {SUPPORTED} from './geometry.js';
 export const DISPLAY_LIMIT = 10;
 export const EXPLOSION_DISPLAY_LIMIT = 15;
+// Six results of 4d6 keep the highest three are the ability scores of a new
+// character: the chat lists them and no dice are thrown.
+const abilityScores=roll=>roll.batch?.length===6&&roll.expression==='4d6kh3';
 export function notation(message) {
- const roll=message?.roll;if(!roll)return [];
+ const roll=message?.roll;if(!roll||abilityScores(roll))return [];
  const results=roll.batch?.map(b=>b.result) ?? [roll.result],ordinary=[],explosions=[];
  const append=(dice,exploded)=>{
   const target=exploded?explosions:ordinary,limit=exploded?EXPLOSION_DISPLAY_LIMIT:DISPLAY_LIMIT;

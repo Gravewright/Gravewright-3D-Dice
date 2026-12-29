@@ -1,7 +1,7 @@
 {
   "id": "gravewright-3d-dice",
   "name": "Gravewright 3D Dice",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "sdk": {
     "requires": ">=1.0.0 <2.0.0",
     "tested": "1.0.0"

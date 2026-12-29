@@ -64,3 +64,9 @@ test('physics produces finite transforms for the capped ordinary and exploding s
   for(const frame of result.frames){assert.equal(frame.length,count*7);assert.ok(frame.every(Number.isFinite));}
  }
 });
+test('the six ability scores of a new character throw no dice; other repeated rolls do',()=>{
+ const roll=(expression,times)=>({roll:{expression,result:{rolls:[pool(4)]},batch:Array.from({length:times},()=>({result:{rolls:[pool(4)]}}))}});
+ assert.deepEqual(notation(roll('4d6kh3',6)),[]);
+ assert.equal(notation(roll('4d6kh3',5)).length,10);assert.equal(notation(roll('4d6',6)).length,10);
+ assert.equal(notation({roll:{expression:'4d6kh3',result:{rolls:[pool(4)]}}}).length,4);
+});
