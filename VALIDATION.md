@@ -1,3 +1,25 @@
+# Module API validation — 0.2.0
+
+Validated for Gravewright VTT 0.6.0 and module API 1.0:
+
+- All 14 Node tests passed and the release ZIP built successfully.
+- The installed ZIP passed the Linux/Chromium two-client browser scenario:
+  signed installation, activation, saved colors and font, public and private
+  rolls, no history replay after reload, and deactivation.
+
+## Earlier module API migration checks
+
+Validated on Linux/Chromium with a disposable Gravewright checkout of the module API 1.0:
+
+- `node --test tests/*.test.mjs`: 14 tests passed.
+- `tests/e2e.py`: signed installation, activation, saved appearance, animated public
+  rolls on two screens, a private roll only on the GM's, reload and deactivation.
+- `tests/display_limit_browser.py`: 10 dice per roll, 15 with explosions, one animation
+  each, and no replay of the history after a reload.
+- `tests/localization.py`: the customization window in English, Brazilian Portuguese and
+  Spanish at 1440, 768 and 320 px, with a change of language while open, a conflict
+  between two tabs, a failed save and deactivation with the window open.
+
 # Ability scores validation — 0.1.4
 
 Validated on Linux/Chromium with a disposable Gravewright VTT 0.5.0 and DnD 5e SRD 0.3.1:

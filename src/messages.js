@@ -13,9 +13,6 @@ export default {
   'status.save_failed': 'Could not save. Try again.',
   'links.source': 'Source',
   'links.license': 'License',
-  'errors.worker_failed': 'Dice physics worker failed',
-  'errors.simulation_timed_out': 'Dice simulation timed out',
-  'errors.deactivated': 'Module deactivated',
  },
  'pt-BR': {
   'customize.title': 'Personalizar dados',
@@ -30,9 +27,6 @@ export default {
   'status.save_failed': 'Não foi possível salvar. Tente novamente.',
   'links.source': 'Código-fonte',
   'links.license': 'Licença',
-  'errors.worker_failed': 'Falha no processamento da física dos dados',
-  'errors.simulation_timed_out': 'O tempo limite da simulação dos dados foi excedido',
-  'errors.deactivated': 'Módulo desativado',
  },
  es: {
   'customize.title': 'Personalizar dados',
@@ -47,8 +41,5 @@ export default {
   'status.save_failed': 'No se pudo guardar. Inténtalo de nuevo.',
   'links.source': 'Código fuente',
   'links.license': 'Licencia',
-  'errors.worker_failed': 'Error en el procesamiento de la física de los dados',
-  'errors.simulation_timed_out': 'Se agotó el tiempo de espera de la simulación de los dados',
-  'errors.deactivated': 'Módulo desactivado',
  },
 };

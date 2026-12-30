@@ -1,5 +1,16 @@
 # Changes
 
+## 0.2.0
+
+- Written for the module API 1.0 of Gravewright 0.6.0, the version it now requires.
+- **Customize dice** is in **Settings → Preferences**. Saved colors and fonts stay.
+
+## 0.2.0 — Português
+
+- Escrito para a API de módulos 1.0 do Gravewright 0.6.0, versão que passa a exigir.
+- **Personalizar dados** fica em **Configurações → Preferências**. As cores e a fonte
+  salvas continuam.
+
 ## 0.1.4
 
 - Rolling the six ability scores of a new character (`4d6kh3` repeated six

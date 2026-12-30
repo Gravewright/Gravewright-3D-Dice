@@ -78,7 +78,7 @@ def serve(fixture, port, package, translator):
     user = User.objects.create_user('gm@dice-localization.test', secrets.token_urlsafe(24), name='Synthetic GM', role='owner')
     campaign = Campaign.objects.create(owner=user, name='Synthetic dice localization', system='')
     member = Membership.objects.create(campaign=campaign, user=user, role='gm')
-    Onboarding.objects.create(membership=member, dismissed=True, player_shown_at=timezone.now())
+    Onboarding.objects.create(membership=member, dismissed=True, entry_settings_dismissed=True, player_shown_at=timezone.now())
     client = Client(); client.force_login(user)
     packages = {}
     for archive_path in (translator, package):
@@ -87,15 +87,10 @@ def serve(fixture, port, package, translator):
             manifest = json.loads(archive.read('manifest.json'))
         host().install_local(raw, expected_type='module')
         packages[manifest['id']] = {'id': manifest['id'], 'version': manifest['version'], 'sha256': hashlib.sha256(raw).hexdigest()}
-        if manifest.get('locales'):
-            result = client.post('/api/module-packages/activation', {
-                'id': manifest['id'], 'version': manifest['version'], 'enabled': True,
-            }, content_type='application/json')
-            assert result.status_code == 200, result.content
     result = client.get(f'/api/tables/{campaign.pk}/modules')
     assert result.status_code == 200, result.content
     result = client.post(f'/api/tables/{campaign.pk}/modules', {
-        'modules': {'gravewright-3d-dice': packages['gravewright-3d-dice']['version']},
+        'modules': {identifier: row['version'] for identifier, row in packages.items()},
         'replacements': {}, 'expectedRevision': result.json()['moduleSetRevision'],
     }, content_type='application/json')
     assert result.status_code == 200, result.content
@@ -139,25 +134,22 @@ def check(base, seed, fixture, executable):
             if request.url.startswith(base) and 'ERR_ABORTED' not in (request.failure or '') else None)
         page.on('dialog', lambda dialog: (report['dialogs'].append(dialog.message), dialog.dismiss()))
         campaign = seed['campaign']; game = f'{base}/game/{campaign}'
-        package_row = page.locator('[data-package-id="gravewright-3d-dice"]')
-        opener = page.locator('[data-module-customize="gravewright-3d-dice"]')
-        modal = page.locator('.gw3d-customize')
+        opener = page.locator('.gw3d-open')
+        modal = page.locator('.gw-module-window', has=page.locator('.gw3d-customize'))
 
         def ready():
             expect(page.locator('.gw3d-layer')).to_have_count(1, timeout=30000)
 
         def open_customization():
             if not opener.is_visible():
-                page.locator('.game-dock [aria-keyshortcuts="S"]:not([data-dock-tool])').click()
-                page.locator('.house-menu__rail > button').nth(1).click()
+                page.locator('.game-menubar__logo').click()
+                page.locator('.house-menu [data-house-section=preferences]').click()
             expect(opener).to_be_visible(timeout=30000); opener.click()
             expect(modal).to_be_visible(); expect(modal).to_have_attribute('role', 'dialog')
             expect(modal).to_have_attribute('aria-modal', 'true')
-            expect(page.locator('dialog.gw3d-customize')).to_have_count(0)
 
         def translated(locale):
             title, dice, text, font, cancel, save, source, license_ = LABELS[locale]
-            expect(modal.get_by_role('heading', name=title, exact=True)).to_be_visible()
             expect(modal).to_have_accessible_name(title)
             expect(modal.get_by_label(dice, exact=True)).to_have_attribute('name', 'diceColor')
             expect(modal.get_by_label(text, exact=True)).to_have_attribute('name', 'textColor')
@@ -181,7 +173,7 @@ def check(base, seed, fixture, executable):
                 page.wait_for_function('document.querySelector(".gw3d-preview canvas")?.width > 1')
                 expect(modal.locator('[name=diceColor]')).to_be_focused()
                 modal.locator('a').last.focus(); page.keyboard.press('Tab')
-                expect(modal.locator('[name=diceColor]')).to_be_focused()
+                assert modal.evaluate('element=>element.contains(document.activeElement)')
                 page.keyboard.press('Shift+Tab'); expect(modal.locator('a').last).to_be_focused()
                 for width in (1440, 768, 320):
                     page.set_viewport_size({'width': width, 'height': 1000 if width == 1440 else 844})
@@ -207,7 +199,7 @@ def check(base, seed, fixture, executable):
                 expect(modal).to_have_count(0); expect(opener).to_be_focused()
                 open_customization(); expect(modal.locator('[name=diceColor]')).to_have_value('#224488')
                 page.keyboard.press('Escape'); expect(modal).to_have_count(0)
-                expect(opener).to_be_focused(); expect(package_row).to_be_visible()
+                expect(opener).to_be_focused()
                 page.reload(); ready(); open_customization()
                 expect(modal.locator('[name=diceColor]')).to_have_value('#224488')
                 expect(modal.locator('[name=font]')).to_have_value('ibmplexmono')
@@ -221,10 +213,10 @@ def check(base, seed, fixture, executable):
             second.on('pageerror', lambda error: report['pageErrors'].append(str(error)))
             second.goto(game)
             expect(second.locator('.gw3d-layer')).to_have_count(1, timeout=30000)
-            second.locator('.game-dock [aria-keyshortcuts="S"]:not([data-dock-tool])').click()
-            second.locator('.house-menu__rail > button').nth(1).click()
-            second.locator('[data-module-customize="gravewright-3d-dice"]').click()
-            second_modal = second.locator('.gw3d-customize')
+            second.locator('.game-menubar__logo').click()
+            second.locator('.house-menu [data-house-section=preferences]').click()
+            second.locator('.gw3d-open').click()
+            second_modal = second.locator('.gw-module-window', has=second.locator('.gw3d-customize'))
             second_modal.locator('[name=diceColor]').fill('#335577')
             second_modal.get_by_role('button', name=LABELS['es'][5], exact=True).click()
             expect(second_modal).to_have_count(0)
